@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Présentation institutionnelle du Projet National Numérisé de Dépistage Visuel Scolaire et de Consultations Ophtalmologiques Populaires - Un programme structuré pour la santé visuelle en RDC">
+    <title>Projet National de Santé Visuelle - Présentation Institutionnelle</title>
+    
+    <!-- Préconnexion pour améliorer le chargement -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts avec préchargement -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --congo-green: #007A5E;
+            --congo-blue: #0021B5;
+            --congo-red: #CE102F;
+            --congo-gold: #F7D118;
+            --dark-text: #1a1a1a;
+            --light-text: #4a4a4a;
+            --background: #f8f9fa;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --section-spacing: 100px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.7;
+            background-color: var(--background);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .section-title {
+            color: var(--congo-green);
+            position: relative;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--congo-green), var(--congo-blue));
+            border-radius: 2px;
+            transition: width 0.6s ease;
+        }
+
+        .section-title:hover:after {
+            width: 120px;
+        }
+
+        /* Welcome Overlay avec animation améliorée */
+        #welcomeOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 122, 94, 0.98) 0%, rgba(0, 33, 181, 0.98) 100%);
+            color: white;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                        visibility 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #welcomeOverlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .welcome-content {
+            max-width: 800px;
+            padding: 50px;
+            text-align: center;
+            animation: welcomeSlideIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes welcomeSlideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-content h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .welcome-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .skip-btn {
+            background: transparent;
+            border: 2px solid var(--congo-gold);
+            color: var(--congo-gold);
+            padding: 15px 45px;
+            font-size: 1.1rem;
+            border-radius: 35px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .skip-btn:hover,
+        .skip-btn:focus {
+            background: var(--congo-gold);
+            color: var(--congo-green);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(247, 209, 24, 0.2);
+            outline: none;
+        }
+
+        .skip-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Header avec animation de réduction au scroll */
+        .main-header {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .main-header.scrolled {
+            padding: 5px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-container {
+            padding: 25px 0;
+            transition: var(--transition-smooth);
+        }
+
+        .main-header.scrolled .logo-container {
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--congo-green);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .logo span {
+            color: var(--congo-blue);
+        }
+
+        .main-header.scrolled .logo {
+            font-size: 1.7rem;
+        }
+
+        .nav-link {
+            color: var(--dark-text);
+            font-weight: 500;
+            margin: 0 15px;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--congo-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--congo-green);
+        }
+
+        .nav-link:hover:after,
+        .nav-link.active:after {
+            width: 100%;
+        }
+
+        /* Hero Section avec effet parallaxe */
+        .hero-section {
+            background: linear-gradient(rgba(255,255,255,0.97), rgba(255,255,255,0.97)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="white"/><path d="M20,20 L80,80 M80,20 L20,80" stroke="%23007A5E" stroke-width="1" stroke-opacity="0.1"/></svg>');
+            padding: 150px 0 100px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--congo-green), var(--congo-blue), var(--congo-red), var(--congo-gold));
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--congo-green);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.3s;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--light-text);
+            max-width: 700px;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.6s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Content Sections avec animations */
+        .content-section {
+            padding: var(--section-spacing) 0;
+            background: white;
+            position: relative;
+        }
+
+        .content-section:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .content-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 5%;
+            right: 5%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 122, 94, 0.1), transparent);
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            height: 100%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--congo-green);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 122, 94, 0.02) 0%, rgba(0, 33, 181, 0.02) 100%);
+            z-index: 0;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover:before {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            display: inline-block;
+            transform: scale(0.9);
+            transition: var(--transition-smooth);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--congo-green);
+            display: block;
+            margin-bottom: 10px;
+            transition: var(--transition-smooth);
+        }
+
+        .stat-label {
+            color: var(--light-text);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        /* Visualization containers */
+        .vis-container {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: 15px;
+            padding: 35px;
+            margin: 40px 0;
+            border-left: 5px solid var(--congo-blue);
+            transition: var(--transition-smooth);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+        }
+
+        .vis-container:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        /* Contact Buttons */
+        .contact-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-email, .btn-whatsapp {
+            padding: 15px 35px;
+            border-radius: 35px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-email:before, .btn-whatsapp:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+
+        .btn-email:hover:before,
+        .btn-whatsapp:hover:before {
+            left: 100%;
+        }
+
+        .btn-email {
+            background: var(--congo-green);
+            color: white;
+            border: 2px solid var(--congo-green);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            border: 2px solid #25D366;
+        }
+
+        .btn-email:hover,
+        .btn-email:focus {
+            background: white;
+            color: var(--congo-green);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 122, 94, 0.2);
+        }
+
+        .btn-whatsapp:hover,
+        .btn-whatsapp:focus {
+            background: white;
+            color: #25D366;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.2);
+        }
+
+        /* Footer */
+        .main-footer {
+            background: linear-gradient(135deg, var(--congo-green) 0%, #00624d 100%);
+            color: white;
+            padding: 60px 0 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--congo-gold), var(--congo-red), var(--congo-blue));
+        }
+
+        .footer-text {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design amélioré */
+        @media (max-width: 1200px) {
+            :root {
+                --section-spacing: 80px;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            :root {
+                --section-spacing: 70px;
+            }
+            
+            .section-title {
+                font-size: 1.9rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .welcome-content h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --section-spacing: 60px;
+            }
+            
+            .hero-section {
+                padding: 120px 0 80px;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+            
+            .feature-card {
+                padding: 25px;
+                margin-bottom: 25px;
+            }
+            
+            .welcome-content {
+                padding: 30px;
+            }
+            
+            .welcome-content h2 {
+                font-size: 2rem;
+            }
+            
+            .welcome-content p {
+                font-size: 1.1rem;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-email, .btn-whatsapp {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            :root {
+                --section-spacing: 50px;
+            }
+            
+            .hero-title {
+                font-size: 1.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+                margin-bottom: 30px;
+            }
+            
+            .stat-number {
+                font-size: 2.2rem;
+            }
+            
+            .feature-icon {
+                font-size: 2.5rem;
+            }
+            
+            .logo {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                        transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--congo-green);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00624d;
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Overlay avec aria-label -->
+    <div id="welcomeOverlay" role="dialog" aria-label="Message de bienvenue personnalisé">
+        <div class="welcome-content">
+            <h2>Madame Nicole NTUMBA BWATSHIA</h2>
+            <p>Ce document numérique a été spécialement conçu à votre attention, en signe de respect et de reconnaissance pour l'intérêt que vous portez à cette initiative nationale.</p>
+            <p>Il présente de manière complète et structurée le Projet National Numérisé de Dépistage Visuel Scolaire et de Consultations Ophtalmologiques Populaires.</p>
+            <button class="skip-btn" onclick="closeWelcome()" aria-label="Fermer le message de bienvenue et consulter le projet">
+                Consulter le projet
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="main-header" id="mainHeader">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="logo-container">
+                    <a href="#" class="logo" aria-label="Retour à l'accueil">Projet<span>SantéVisuelle</span></a>
+                </div>
+                <nav class="d-none d-md-block">
+                    <div class="d-flex">
+                        <a href="#introduction" class="nav-link" aria-label="Aller à la section Introduction">Introduction</a>
+                        <a href="#numerisation" class="nav-link" aria-label="Aller à la section Numérisation">Numérisation</a>
+                        <a href="#durabilite" class="nav-link" aria-label="Aller à la section Durabilité">Durabilité</a>
+                        <a href="#contact" class="nav-link" aria-label="Aller à la section Contact">Contact</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title">Projet National Numérisé de Santé Visuelle</h1>
+                    <p class="hero-subtitle">Un programme structuré pour la préservation du capital visuel des générations futures et la création d'un service de santé ophtalmologique accessible à tous.</p>
+                    <div class="mt-5">
+                        <a href="#introduction" class="btn-email" aria-label="Découvrir le projet">
+                            <span aria-hidden="true">↓</span> Découvrir le projet
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section id="introduction" class="content-section fade-in">
+        <div class="container">
+            <h2 class="section-title">Introduction Générale</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p class="lead">Ce projet ambitieux vise à déployer à l'échelle nationale un programme structuré, numérisé et durable de dépistage visuel. Il cible en priorité les élèves du primaire (de la 1ère à la 8ème année) avec une campagne systématique avant chaque rentrée scolaire.</p>
+                    
+                    <div class="vis-container mt-5">
+                        <h3 class="mb-4" style="color: var(--congo-blue);">Objectifs stratégiques</h3>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex align-items-start">
+                                    <div style="color: var(--congo-green); margin-right: 15px; font-size: 1.8rem;" aria-hidden="true">●</div>
+                                    <div>
+                                        <h4>Santé et Éducation</h4>
+                                        <p>Protéger la santé visuelle des enfants pour améliorer leurs conditions d'apprentissage et leur réussite scolaire.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex align-items-start">
+                                    <div style="color: var(--congo-blue); margin-right: 15px; font-size: 1.8rem;" aria-hidden="true">●</div>
+                                    <div>
+                                        <h4>Autonomie Économique</h4>
+                                        <p>Établir un modèle économique autonome permettant la pérennisation du programme sans dépendre exclusivement des fonds publics.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Numérisation -->
+    <section id="numerisation" class="content-section fade-in" style="background: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title">Numérisation et Système Informatique Central</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <p class="lead">La réussite d'un projet d'envergure nationale repose sur la fiabilité et la traçabilité des données. Notre approche numérique garantit une gestion optimale des informations.</p>
+                    
+                    <div class="mt-4">
+                        <h4>Fonctionnalités clés :</h4>
+                        <ul class="mt-3" style="padding-left: 20px;">
+                            <li class="mb-3 d-flex align-items-start">
+                                <span style="color: var(--congo-green); margin-right: 10px;" aria-hidden="true">✓</span>
+                                <span>Logiciel dédié au dépistage visuel scolaire</span>
+                            </li>
+                            <li class="mb-3 d-flex align-items-start">
+                                <span style="color: var(--congo-green); margin-right: 10px;" aria-hidden="true">✓</span>
+                                <span>Serveur central sécurisé hébergé à Kinshasa</span>
+                            </li>
+                            <li class="mb-3 d-flex align-items-start">
+                                <span style="color: var(--congo-green); margin-right: 10px;" aria-hidden="true">✓</span>
+                                <span>Fiche numérique complète pour chaque enfant</span>
+                            </li>
+                            <li class="d-flex align-items-start">
+                                <span style="color: var(--congo-green); margin-right: 10px;" aria-hidden="true">✓</span>
+                                <span>Attestation officielle de consultation</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📊</div>
+                        <h3>Pilotage Stratégique</h3>
+                        <p>Cette numérisation offre à l'État un outil de pilotage et de contrôle avec des statistiques nationales fiables pour orienter les politiques de santé publique.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Siège National -->
+    <section class="content-section fade-in">
+        <div class="container">
+            <h2 class="section-title">Siège National à Kinshasa</h2>
+            <div class="row">
+                <div class="col-lg-10">
+                    <p class="lead">Le siège de Kinshasa sera le centre névralgique et le cerveau opérationnel du projet, assurant la coordination nationale et la gestion centralisée.</p>
+                    
+                    <div class="row mt-5">
+                        <div class="col-md-6 mb-4">
+                            <div class="feature-card">
+                                <div class="feature-icon" aria-hidden="true">🎯</div>
+                                <h4>Coordination Nationale</h4>
+                                <p>Supervision et harmonisation des opérations sur l'ensemble du territoire national.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="feature-card">
+                                <div class="feature-icon" aria-hidden="true">💾</div>
+                                <h4>Centre de Données</h4>
+                                <p>Hébergement sécurisé des informations médicales et statistiques du projet.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="feature-card">
+                                <div class="feature-icon" aria-hidden="true">🏢</div>
+                                <h4>Administration Centrale</h4>
+                                <p>Gestion des ressources humaines, logistiques et financières à l'échelle nationale.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="feature-card">
+                                <div class="feature-icon" aria-hidden="true">🛠️</div>
+                                <h4>Support Technique</h4>
+                                <p>Maintenance du système informatique et assistance aux unités mobiles.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unités Mobiles -->
+    <section class="content-section fade-in" style="background: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title">Unités Mobiles de Dépistage</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p class="lead">Pour atteindre chaque école et chaque commune, nous proposons le déploiement d'une flotte de bus spécialement aménagés. Chaque véhicule constitue un cabinet d'optométrie itinérant et autonome.</p>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🚌</div>
+                        <h4>Autonomie Complète</h4>
+                        <p>Équipés de système d'énergie mixte (solaire et groupe électrogène) pour fonctionner en toutes circonstances.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">👁️</div>
+                        <h4>Équipement Professionnel</h4>
+                        <p>Appareils de dépistage et de contrôle visuel certifiés, avec poste informatique intégré.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📡</div>
+                        <h4>Connectivité Totale</h4>
+                        <p>Connexion satellite pour la transmission en temps réel des données vers le serveur central.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atelier Central -->
+    <section class="content-section fade-in">
+        <div class="container">
+            <h2 class="section-title">Atelier Central de Montage des Lunettes</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <p class="lead">Pour garantir une réponse rapide et maîtriser les coûts, la création d'un atelier central de montage est stratégique.</p>
+                    
+                    <div class="vis-container mt-4">
+                        <h4 class="mb-3" style="color: var(--congo-green);">Avantages directs</h4>
+                        <div class="d-flex align-items-start mt-3">
+                            <div style="color: var(--congo-green); margin-right: 15px; font-size: 1.5rem;" aria-hidden="true">✓</div>
+                            <div><strong>Réduction des coûts :</strong> Diminution significative du prix final des lunettes grâce à la production locale.</div>
+                        </div>
+                        <div class="d-flex align-items-start mt-3">
+                            <div style="color: var(--congo-green); margin-right: 15px; font-size: 1.5rem;" aria-hidden="true">✓</div>
+                            <div><strong>Rapidité de livraison :</strong> Délais réduits pour la distribution dans toutes les régions.</div>
+                        </div>
+                        <div class="d-flex align-items-start mt-3">
+                            <div style="color: var(--congo-green); margin-right: 15px; font-size: 1.5rem;" aria-hidden="true">✓</div>
+                            <div><strong>Création d'emplois :</strong> Formation et emploi de techniciens spécialisés congolais.</div>
+                        </div>
+                        <div class="d-flex align-items-start mt-3">
+                            <div style="color: var(--congo-green); margin-right: 15px; font-size: 1.5rem;" aria-hidden="true">✓</div>
+                            <div><strong>Autonomie nationale :</strong> Indépendance accrue vis-à-vis des importations.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="feature-card mt-4 mt-lg-0">
+                        <div class="feature-icon" aria-hidden="true">🏭</div>
+                        <h3>Production Locale</h3>
+                        <p>L'atelier central permettra de répondre rapidement aux besoins spécifiques de chaque région tout en maintenant un contrôle qualité rigoureux.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Importation -->
+    <section class="content-section fade-in" style="background: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title">Importation des Montures et des Verres</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p class="lead">L'importation centralisée en grande quantité permet de bénéficier d'économies d'échelle significatives et de constituer un stock stratégique national.</p>
+                    
+                    <div class="vis-container mt-5">
+                        <h4 class="mb-4" style="color: var(--congo-blue);">Stratégie d'approvisionnement optimisée</h4>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <h5>Volume d'achat</h5>
+                                <p>Négociation de prix compétitifs grâce aux commandes groupées.</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5>Qualité garantie</h5>
+                                <p>Sélection rigoureuse des fournisseurs internationaux certifiés.</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5>Stock stratégique</h5>
+                                <p>Constitution de réserves pour assurer la continuité du service.</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5>Logistique intégrée</h5>
+                                <p>Chaîne d'approvisionnement optimisée du fournisseur à l'atelier.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Système de Prêt -->
+    <section class="content-section fade-in">
+        <div class="container">
+            <h2 class="section-title">Système de Prêt Social et Contrôlé</h2>
+            <div class="row">
+                <div class="col-lg-10">
+                    <p class="lead">Afin qu'aucun enfant ne reste sans correction visuelle pour des raisons financières, un système de prêt structuré et responsable sera établi.</p>
+                    
+                    <div class="row mt-5">
+                        <div class="col-md-6 mb-4">
+                            <div class="feature-card text-center h-100">
+                                <div class="feature-icon" aria-hidden="true">👓</div>
+                                <h4>Valeur des lunettes</h4>
+                                <p class="stat-number">40 000 FC</p>
+                                <p class="stat-label">Monture + verres correcteurs</p>
+                                <p class="mt-3">Prix accessible pour garantir l'accès à tous</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="feature-card text-center h-100">
+                                <div class="feature-icon" aria-hidden="true">🏥</div>
+                                <h4>Consultation de base</h4>
+                                <p class="stat-number">5 000 FC</p>
+                                <p class="stat-label">Dépistage complet</p>
+                                <p class="mt-3">Examen visuel approfondi avec résultats immédiats</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="vis-container mt-4">
+                        <h4 class="mb-4" style="color: var(--congo-green);">Mécanisme de fonctionnement</h4>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <div style="font-size: 2.5rem; color: var(--congo-green); margin-bottom: 15px;" aria-hidden="true">1</div>
+                                    <h5>Remise immédiate</h5>
+                                    <p>L'enfant repart avec ses lunettes dès la consultation</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <div style="font-size: 2.5rem; color: var(--congo-green); margin-bottom: 15px;" aria-hidden="true">2</div>
+                                    <h5>Engagement familial</h5>
+                                    <p>La famille s'engage à rembourser en deux tranches</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <div style="font-size: 2.5rem; color: var(--congo-green); margin-bottom: 15px;" aria-hidden="true">3</div>
+                                    <h5>Suivi numérique</h5>
+                                    <p>Traçabilité complète via le système informatique</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Communication -->
+    <section class="content-section fade-in" style="background: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title">Communication et Sensibilisation</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p class="lead">Un projet national ne peut réussir sans l'adhésion de la population. Une campagne de communication d'envergure est essentielle pour informer, sensibiliser et encourager la participation.</p>
+                    
+                    <div class="row mt-5">
+                        <div class="col-md-3 col-6 mb-4">
+                            <div class="text-center">
+                                <div style="font-size: 3rem; color: var(--congo-green); margin-bottom: 15px;" aria-hidden="true" role="img" aria-label="Télévision">📺</div>
+                                <h5>Télévision</h5>
+                                <p class="small">Spots publicitaires et reportages</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-4">
+                            <div class="text-center">
+                                <div style="font-size: 3rem; color: var(--congo-blue); margin-bottom: 15px;" aria-hidden="true" role="img" aria-label="Radio">📻</div>
+                                <h5>Radio</h5>
+                                <p class="small">Émissions et annonces locales</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-4">
+                            <div class="text-center">
+                                <div style="font-size: 3rem; color: var(--congo-red); margin-bottom: 15px;" aria-hidden="true" role="img" aria-label="Réseaux sociaux">📱</div>
+                                <h5>Réseaux sociaux</h5>
+                                <p class="small">Campagnes digitales ciblées</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-4">
+                            <div class="text-center">
+                                <div style="font-size: 3rem; color: var(--congo-gold); margin-bottom: 15px;" aria-hidden="true" role="img" aria-label="Écoles">🏫</div>
+                                <h5>Écoles</h5>
+                                <p class="small">Séances de sensibilisation directe</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sécurité -->
+    <section class="content-section fade-in">
+        <div class="container">
+            <h2 class="section-title">Sécurité et Identification</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p class="lead">La crédibilité institutionnelle du projet et la protection de son matériel nécessitent un cadre sécurisé établi en collaboration avec les autorités compétentes.</p>
+                    
+                    <div class="vis-container mt-5">
+                        <h4 class="mb-4" style="color: var(--congo-blue);">Cadre opérationnel sécurisé</h4>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <h5>Partenariat institutionnel</h5>
+                                <p>Collaboration avec les forces de l'ordre nationales pour assurer la sécurité des opérations et du matériel.</p>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <h5>Identification professionnelle</h5>
+                                <p>Badges officiels et tenues d'identification pour tous les membres du personnel.</p>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <h5>Sécurité des données</h5>
+                                <p>Protocoles de sécurité informatique pour la confidentialité des informations médicales.</p>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <h5>Protection des équipements</h5>
+                                <p>Systèmes de sécurité physique pour les unités mobiles et l'atelier central.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Durabilité -->
+    <section id="durabilite" class="content-section fade-in" style="background: linear-gradient(135deg, #f0f7f4 0%, #e8f0fe 100%);">
+        <div class="container">
+            <h2 class="section-title">Extension aux Adultes : Pilier de Durabilité</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <p class="lead" style="color: var(--congo-blue); font-weight: 600;">
+                        Ce point constitue l'innovation économique fondamentale du projet, garantissant sa pérennité à long terme.
+                    </p>
+                    
+                    <div class="row mt-5">
+                        <div class="col-md-6 mb-4">
+                            <div class="feature-card">
+                                <div class="feature-icon" aria-hidden="true">🔄</div>
+                                <h4>Service Permanent</h4>
+                                <p>Après la campagne scolaire, les unités mobiles continuent à fonctionner pour proposer des consultations aux adultes et aux jeunes non scolarisés, transformant le projet en service de santé visuelle permanent.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="feature-card">
+                                <div class="feature-icon" aria-hidden="true">💰</div>
+                                <h4>Autofinancement Progressif</h4>
+                                <p>Les revenus générés par les consultations adultes permettront de couvrir progressivement les coûts opérationnels, visant à terme une autosuffisance financière complète.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="vis-container mt-4">
+                        <h4 class="mb-4" style="color: var(--congo-green);">Modèle économique durable</h4>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <h5>Phase 1</h5>
+                                    <p>Financement initial pour le déploiement</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <h5>Phase 2</h5>
+                                    <p>Mix financement public / revenus générés</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <h5>Phase 3</h5>
+                                    <p>Autofinancement complet par les activités</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="content-section fade-in">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="text-center">
+                        <h2 class="section-title" style="text-align: center;">Perspective Nationale</h2>
+                        <p class="lead" style="font-size: 1.4rem; color: var(--congo-green); font-weight: 500;">
+                            Ce projet représente bien plus qu'une campagne de santé. C'est un investissement social, éducatif et économique structurant pour la République Démocratique du Congo.
+                        </p>
+                        
+                        <div class="vis-container mt-5">
+                            <h3 class="mb-4">Impact multidimensionnel</h3>
+                            <div class="row">
+                                <div class="col-md-4 mb-4">
+                                    <h5>Social</h5>
+                                    <p>Amélioration de la qualité de vie et de l'intégration sociale</p>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <h5>Éducatif</h5>
+                                    <p>Meilleure réussite scolaire grâce à une vision corrigée</p>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <h5>Économique</h5>
+                                    <p>Création d'emplois et développement de compétences locales</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-5 pt-4">
+                            <h3 class="mb-4">Remerciements</h3>
+                            <p style="font-size: 1.2rem; line-height: 1.8;">
+                                Nous tenons à exprimer notre gratitude sincère pour l'attention et l'intérêt portés à cette initiative. Votre considération pour ce projet national est précieuse et contribue à renforcer notre engagement en faveur de la santé visuelle de notre population et du développement durable de notre pays.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="content-section fade-in" style="background: #f8fafc;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title" style="text-align: center;">Pour toute information complémentaire</h2>
+                    <p class="lead mb-4">N'hésitez pas à nous contacter pour discuter des aspects techniques, opérationnels ou stratégiques de ce projet national.</p>
+                    
+                    <div class="contact-buttons mt-5">
+                        <a href="mailto:christianmandemba@gmail.com" class="btn-email" aria-label="Envoyer un email à christianmandemba@gmail.com" target="_blank" rel="noopener">
+                            <span aria-hidden="true">📧</span> Email
+                        </a>
+                        <a href="https://wa.me/243985245786" class="btn-whatsapp" aria-label="Contacter via WhatsApp au +243 985 245 786" target="_blank" rel="noopener noreferrer">
+                            <span aria-hidden="true">💬</span> WhatsApp
+                        </a>
+                    </div>
+                    
+                    <div class="mt-5 pt-3">
+                        <p class="text-muted">
+                            <small>Nous nous engageons à répondre à toutes vos questions dans les plus brefs délais.</small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row justify-content-between align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <p class="footer-text mb-0">
+                        <strong>Site conçu par Christian MANDEMBA NDOMBE</strong><br>
+                        <span>Développeur web congolais</span>
+                    </p>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <p class="footer-text mb-0">
+                        Document institutionnel<br>
+                        Présentation du Projet National de Santé Visuelle
+                    </p>
+                </div>
+            </div>
+            <div class="text-center mt-4 pt-4" style="border-top: 1px solid rgba(255,255,255,0.15);">
+                <p class="small footer-text">
+                    © <span id="currentYear">2026</span> – Présentation exclusive – Tous droits réservés
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Variables globales pour le contrôle des animations
+        let animationsStarted = false;
+        let observer = null;
+
+        // Fonction pour fermer l'overlay de bienvenue
+        function closeWelcome() {
+            const overlay = document.getElementById('welcomeOverlay');
+            overlay.classList.add('hidden');
+            
+            // Démarrer les animations seulement si elles n'ont pas déjà été démarrées
+            if (!animationsStarted) {
+                startAnimations();
+                animationsStarted = true;
+            }
+        }
+
+        // Auto-fermeture après 20 secondes
+        setTimeout(() => {
+            const overlay = document.getElementById('welcomeOverlay');
+            if (overlay && !overlay.classList.contains('hidden')) {
+                closeWelcome();
+            }
+        }, 20000);
+
+        // Gestion du scroll pour le header
+        function handleHeaderScroll() {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Mise à jour des liens de navigation actifs
+            updateActiveNavLink();
+        }
+
+        // Mise à jour du lien de navigation actif
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('.content-section, .hero-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id') || 'hero';
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}` || 
+                    (currentSection === 'hero' && link.getAttribute('href') === '#')) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Initialisation des animations avec IntersectionObserver
+        function startAnimations() {
+            // Configuration optimisée pour mobile et desktop
+            const options = {
+                threshold: 0.1, // Seuil réduit pour déclencher plus tôt sur mobile
+                rootMargin: '0px 0px -50px 0px' // Marge négative pour déclencher avant d'arriver à l'élément
+            };
+            
+            observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Observer les éléments enfants pour des animations en cascade
+                        if (entry.target.querySelectorAll('.feature-card, .vis-container')) {
+                            setTimeout(() => {
+                                const children = entry.target.querySelectorAll('.feature-card, .vis-container');
+                                children.forEach((child, index) => {
+                                    setTimeout(() => {
+                                        child.style.opacity = '1';
+                                        child.style.transform = 'translateY(0)';
+                                    }, index * 100);
+                                });
+                            }, 300);
+                        }
+                    }
+                });
+            }, options);
+            
+            // Observer toutes les sections avec la classe fade-in
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Scroll fluide pour les liens internes
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const headerHeight = document.getElementById('mainHeader').offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Mettre à jour l'URL sans recharger la page
+                    history.pushState(null, null, targetId);
+                }
+            });
+        });
+
+        // Mettre à jour l'année du copyright
+        function updateCopyrightYear() {
+            const yearElement = document.getElementById('currentYear');
+            if (yearElement) {
+                yearElement.textContent = new Date().getFullYear();
+            }
+        }
+
+        // Initialisation au chargement de la page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mettre à jour l'année du copyright
+            updateCopyrightYear();
+            
+            // Initialiser le header
+            handleHeaderScroll();
+            
+            // Si l'overlay a déjà été fermé (rechargement de page), démarrer les animations
+            if (document.getElementById('welcomeOverlay').classList.contains('hidden')) {
+                startAnimations();
+                animationsStarted = true;
+            }
+            
+            // Écouter les événements de scroll
+            window.addEventListener('scroll', handleHeaderScroll);
+            
+            // Gestion du redimensionnement de la fenêtre
+            window.addEventListener('resize', () => {
+                // Réinitialiser l'IntersectionObserver si la taille change
+                if (observer) {
+                    observer.disconnect();
+                    document.querySelectorAll('.fade-in').forEach(el => {
+                        el.classList.remove('visible');
+                        observer.observe(el);
+                    });
+                }
+            });
+            
+            // Focus management pour l'accessibilité
+            document.querySelector('.skip-btn').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    closeWelcome();
+                }
+            });
+        });
+
+        // Navigation tactile pour mobile
+        document.addEventListener('touchstart', function() {}, {passive: true});
+    </script>
+</body>
+</html>
